@@ -757,8 +757,9 @@ nav.bottom button {
 
         <div class="saveload center-align">
             <button class="load-button green hover settings-button">načíst nastavení &nbsp; 💾</button>
-            <button class="save-button orange hover settings-button">uložit nastavení &nbsp; 💾</button>
-            <button class="delete-button red hover settings-button">smazat nastavení a cache &nbsp; ☠️</button>
+            <button class="save-button blue hover settings-button">uložit nastavení &nbsp; 💾</button>
+            <button class="delete-cache-button orange hover settings-button">smazat datovou cache &nbsp; ♻️</button>
+            <button class="delete-profile-button red hover settings-button">smazat celý profil &nbsp; ☠️</button>
         </div>
         <input id="file" type="file" style="display:none" accept=".json">
 
@@ -1535,10 +1536,14 @@ $(document).ready(function() {
         webShare('🤑 SLEVIČKY', 'Aktuální slevy potravin + akční zboží přehledně na jednom místě. (beta)', 'https://slevicky.hmcgames.com/');
     });
 
-    // DELETE button click
-    $('.delete-button').on('click', function(e) {
-        umlog('delete_settings');
-        deleteSettings();
+    // DELETE CACHE button click
+    $('.delete-cache-button').on('click', function(e) {
+        deleteCache();
+    });
+
+    // DELETE PROFILE button click
+    $('.delete-profile-button').on('click', function(e) {
+        deleteProfile();
     });
 
     // SAVE button click
@@ -1779,15 +1784,19 @@ $(document).ready(function() {
         }
     }
 
-    // fn: deleteSettings() - DELETE SETTINGS & CACHE
-    function deleteSettings() {
+    // fn: deleteCache() - DELETE CACHE
+    function deleteCache() {
+        localStorage.removeItem(cacheKey);
+        setTimeout(() => {refresh();}, 10);
+    }
+
+    // fn: deleteProfile() - DELETE PROFILE
+    function deleteProfile() {
         localStorage.removeItem(cacheKey);
         localStorage.removeItem('myCats');
         localStorage.removeItem('myMarkets');
         localStorage.removeItem('myLikes');
-        setTimeout(() => {
-            refresh();
-        }, 100);
+        setTimeout(() => {refresh();}, 10);
     }
 
     // fn: exportSettings() - EXPORT SETTINGS
