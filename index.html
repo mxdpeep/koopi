@@ -56,7 +56,7 @@
 
 body {min-width: 320px;font-family: var(--font);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;overscroll-behavior-y: contain;-webkit-text-size-adjust: 100%;}
 a {text-decoration: underline!important;color: black;}
-hr {border: none;height: 4px;width: 50%;background: linear-gradient(to right, black, transparent);margin-bottom: 1rem;}
+hr {border: none;height: 4px;width: 50%;background: linear-gradient(to right, black, transparent);margin-bottom: 1rem;margin-top: 1rem;}
 
 /* BUTTONS */
 .button, button {margin: 0 5px!important;}
@@ -129,13 +129,23 @@ button.chip .market-image {
 #changelog-check:not(:checked) ~ .content {display: none;}
 #usage-check {display: none;}
 #usage-check:not(:checked) ~ .content {display: none;}
+.accordion {font-size: 1.5rem;}
 label[for="changelog-check"] i {transition: transform 0.2s ease;}
-article:has(#changelog-check:checked) label[for="changelog-check"] i {transform: rotate(180deg);}
 label[for="usage-check"] i {transition: transform 0.2s ease;}
-article:has(#usage-check:checked) label[for="usage-check"] i {transform: rotate(180deg);}
-article h2 {font-size: 1.5rem;margin-bottom: 1rem;color: orange;}
 article b {color: #600;}
-.accordion {font-size: 1.3rem;}
+article:has(#changelog-check:checked) label[for="changelog-check"] i {transform: rotate(180deg);}
+article:has(#usage-check:checked) label[for="usage-check"] i {transform: rotate(180deg);}
+article h2 {
+    display: block;
+    width: fit-content;
+    color: orange;
+    border-bottom: 4px solid orange !important;
+    border-radius: 0 !important;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    margin-top: 1rem;
+    padding-bottom: 0.15rem;
+}
 
 /* DEBUGGER */
 #debugger {width: 100%;opacity: 0.8;position: fixed;top: 70px;left: 0;z-index: 100;max-height: 300px;overflow-y: auto;}
@@ -610,16 +620,22 @@ nav.bottom button {
         </div>
 
         <h3>📈 Statistika</h3><hr>
-        <div id="stats"></div>
-        <div id="speed-bench" class="s m l"></div>
+
+        <div class="mono">
+            <div id="stats"></div>
+            <div id="speed-bench" class="s m l"></div>
+        </div>
         
         <h3>🚚 Aplikace</h3><hr>
-        <div id="appbuild"></div>
-        👾 sestavení: <b>{{GIT_REV}}</b>
-        <br>
-        👩‍🔧 revize: <b>{{COUNT_REV}}</b>
-        <br>
-        📦️ local storage: <span id="info_localStorage" class="bold"></span>
+
+        <div class="mono">
+            <div id="appbuild"></div>
+            👾 sestavení <b>{{GIT_REV}}</b>
+            <br>
+            👩‍🔧 revize &nbsp;&nbsp;&nbsp;<b>{{COUNT_REV}}</b>
+            <br>
+            📦️ storage &nbsp;&nbsp;<span id="info_localStorage" class="bold"></span>
+        </div>
 
         <div id="webshare" class="webshare center-align"><br><button><i>share</i> <span class="bigger mono">📲</span>&nbsp;&nbsp;sdílej přátelům</button><br><br></div>
 
@@ -659,16 +675,16 @@ nav.bottom button {
                 <h2>3. Nastavení</h2>
                 <b>Výběr obchodů:</b> Zvol si jen ty řetězce, do kterých reálně chodíš. Tip: Čím více obchodů zapneš, tím více dat se zpracovává a aplikace bude o něco pomalejší při vykreslování karet.
                 <br>
-                <b>Výběr z 15 kategorií:</b> Můžeš odfiltrovat sortiment, který tě nezajímá (zrychlí to načítání i orientaci). Pokud necháš kategorie bez výběru, zobrazí se automaticky všechny.
+                <b>Výběr kategorií:</b> Můžeš odfiltrovat sortiment, který tě nezajímá (zrychlí to načítání i orientaci). Pokud necháš kategorie bez výběru, zobrazí se automaticky všechny.
                 <br>
-                <b>Ergonomie:</b> Je zde unikátní možnost přepnutí rozhraní pro praváka nebo leváka, na mobilu určitě oceníš.
+                <b>Ergonomie:</b> Aplikace nabízí unikátní možnost přepnutí rozhraní pro praváka nebo leváka, na mobilu to určitě oceníš.
                 <br>
-                <b>Záloha a reset:</b> Nastavení (včetně FAVS) lze jednoduše exportovat a importovat. Tlačítko pro smazání nastavení vyresetuje kompletně vše včetně lokální datové cache.
+                <b>Data a zálohování:</b> Nastavení (včetně FAVS) lze jednoduše EXPORTOVAT a IMPORTOVAT. Tlačítko SMAZÁNÍ PROFILU smaže kompletně vše z prohlížeče.
 
                 <h2>4. Info a napojení na AI</h2>
                 <b>Stav aplikace:</b> Zobrazuje technický přehled aktuálního buildu. Pokud je dostupná aktualizace nebo se změní nastavení aplikace, je nutné udělat reload, což indikuje otáčející se oranžová ikona. Stačí na ni kliknout.
                 <br>
-                <b>Export do chatbot promptu:</b> Jedním kliknutím vygeneruješ textový prompt obsahující průnik tvých vybraných obchodů, kategorií a oblíbených položek (FAVS). Schránku (clipboard) pak jen stačí vložit do libovolného AI chatbota (např. na promyšlení jídelníčku ze surovin nebo optimalizaci nákupu).
+                <b>Export pro chatbot prompt:</b> Jedním kliknutím vygeneruješ textový prompt obsahující průnik tvých vybraných obchodů, kategorií a oblíbených položek (FAVS). Schránku (clipboard) pak jen stačí vložit do svého oblíbeného AI (např. na promyšlení jídelníčku ze surovin nebo optimalizaci nákupu).
             </div>
         </article>
 
@@ -756,10 +772,10 @@ nav.bottom button {
         </div>
 
         <div class="saveload center-align">
-            <button class="load-button green hover settings-button">načíst nastavení &nbsp; 💾</button>
-            <button class="save-button blue hover settings-button">uložit nastavení &nbsp; 💾</button>
-            <button class="delete-cache-button orange hover settings-button">smazat datovou cache &nbsp; ♻️</button>
-            <button class="delete-profile-button red hover settings-button">smazat celý profil &nbsp; ☠️</button>
+            <button class="load-button green hover settings-button">importovat &nbsp; 💾</button>
+            <button class="save-button blue hover settings-button">exportovat &nbsp; 💾</button>
+            <button class="delete-cache-button orange hover settings-button">smazat cache &nbsp; ♻️</button>
+            <button class="delete-profile-button red hover settings-button">smazat profil &nbsp; ☠️</button>
         </div>
         <input id="file" type="file" style="display:none" accept=".json">
 
@@ -767,7 +783,7 @@ nav.bottom button {
         <div id="mymarkets" class="center-align padding s m l"></div>
 
         <h3>📑 Moje kategorie</h3><hr>
-        Pokud zde není nic vybráno, zobrazí se všechny slevy.
+        Pokud není nic vybráno, zobrazí se všechny slevy.
         <div id="mycats" class="center-align padding s m l"></div>
     </div>
 </main>
@@ -1112,7 +1128,7 @@ const initApp = () => {
             .sort((a, b) => deals.keywordsindex[b].length - deals.keywordsindex[a].length)
             .slice(0, 50);
 
-        $('#stats').html(`SLEVIČKY <b class=sbigger>${goods.length}</b><br>OBCHODY <b class=sbigger>${data.markets.length}</b>`);
+        $('#stats').html(`SLEVIČKY &nbsp;&nbsp;<b class=sbigger>${goods.length}</b><br>OBCHODY &nbsp;&nbsp;&nbsp;<b class=sbigger>${data.markets.length}</b>`);
         $('#appbuild').html(`🗓️ <b>${data.created}</b>`);
         $('#deals').html('').addClass('hidden');
 
