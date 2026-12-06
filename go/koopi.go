@@ -613,7 +613,7 @@ func extractGoodsFromHtml(doc *goquery.Document, category string, query string, 
 			newGoods.Club = sanitizeString(newGoods.Club)
 			newGoods.Club = strings.ToLower(newGoods.Club)
 			newGoods.Club = strings.ReplaceAll(newGoods.Club, "platí pro členy klubu", "🪪 pro členy klubu")
-			newGoods.Club = strings.ReplaceAll(newGoods.Club, "cena s aplikací lidl plus", "📱 Lidl Plus")
+			newGoods.Club = strings.ReplaceAll(newGoods.Club, "cena s aplikací lidl plus", "📱 app Lidl Plus")
 			newGoods.Club = strings.ReplaceAll(newGoods.Club, "cena s kaufland card xtra", "💳️ XTRA Card")
 			newGoods.Club = sanitizeString(newGoods.Club)
 
