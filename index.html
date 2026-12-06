@@ -840,6 +840,9 @@ document.getElementById('loading').style.display = 'flex';
 
 // UMAMI logger
 window.umlog = function(eventName, eventData = {}) {
+    if (typeof window.umami === 'undefined') {
+        return;
+    }
     if (typeof umami !== 'undefined' && window.uuid) {
         const data = {
             ...eventData,
@@ -1973,6 +1976,9 @@ $(document).ready(function() {
     $(function() {
         let attempts = 0;
         const pushUmamiIdentity = () => {
+            if (typeof window.umami === 'undefined') {
+               return;
+            }
             if (typeof umami?.identify === 'function' && window.uuid) {
                 umami.identify({ user_id: window.uuid });
             } else if (attempts++ < 20) {
@@ -1986,11 +1992,12 @@ $(document).ready(function() {
     $(function() {
         let attempts = 0;
         const logDailyStats = () => {
+            if (typeof window.umami === 'undefined') {
+               return;
+            }
             if (window.nolocalstorage !== false) return;
-
             const today = new Date().toLocaleDateString('sv').slice(2).replace(/-/g, ''); // lokální YYMMDD
             if (localStorage.getItem('sync_stats') === today) return;
-
             if (typeof umlog === 'function' && window.uuid) {
                 try {
                     localStorage.setItem('sync_stats', today);
