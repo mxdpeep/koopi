@@ -120,24 +120,26 @@ var noteFixes = []struct {
 	old string
 	new string
 }{
-	{"vybrané druhy", "různé druhy"},
-	{"+3 Kč záloha na láhev", "zálohovaná lahev"},
-	{"+3 Kč záloha na lahev", "zálohovaná lahev"},
-	{"+ 7 Kč záloha na láhev", "zálohovaná lahev"},
-	{"+ 7 Kč záloha na lahev", "zálohovaná lahev"},
-	{"láhev", "lahev"},
-	{"láhve", "lahve"},
+	{" & ", "&"},
+	{" + ", " +"},
+	{" - ", "-"},
+	{" \u0026 ", "\u0026"},
+	{"-", "\u2011"},
 	{"0g", "0\u202Fg"},
-	{"max ", "max. "},
-	{"pet lahev", "PET lahev"},
 	{"1 + 1", "1+1"},
 	{"4 + 2", "4+2"},
-	{" + ", " +"},
-	{" & ", "&"},
-	{" - ", "-"},
 	{"6 7 edice", "edice Skrilla"},
-	{"-", "\u2011"},
-	{" \u0026 ", "\u0026"},
+	{"KEG 15l", "KEG 15\u202Fl"},
+	{"+ krýgl", "+krýgl"},
+	{"+ šála", "+šála"},
+	{"láhev", "lahev"},
+	{"láhve", "lahve"},
+	{"max ", "max. "},
+	{"metr,", "metr piv,"},
+	{"pet lahev", "PET lahev"},
+	{"vybrané druhy", "různé druhy"},
+	{"záloha na lahev", "záloha"},
+	{"záloha na lahve", "záloha"},
 }
 
 // reject goods
@@ -295,6 +297,7 @@ var blockedGoods = []string{
 	"parfém",
 	"parkside",
 	"pastely",
+	"krabice",
 	"paštika pro kočky",
 	"paštika pro psy",
 	"pedigree",
@@ -595,11 +598,11 @@ func extractGoodsFromHtml(doc *goquery.Document, category string, query string, 
 
 			// notes
 			newGoods.Note = strings.TrimSpace(offer.Find(".discount_note").Text())
+			newGoods.Note = sanitizeString(newGoods.Note)
+			newGoods.Note = typoFix(newGoods.Note)
 			for _, fix := range noteFixes {
 				newGoods.Note = strings.ReplaceAll(newGoods.Note, fix.old, fix.new)
 			}
-			newGoods.Note = sanitizeString(newGoods.Note)
-			newGoods.Note = typoFix(newGoods.Note)
 			// skip forbidden goods
 			if isForbidden(newGoods.Note, blockedGoods) {
 				return
@@ -610,8 +613,8 @@ func extractGoodsFromHtml(doc *goquery.Document, category string, query string, 
 			newGoods.Club = sanitizeString(newGoods.Club)
 			newGoods.Club = strings.ToLower(newGoods.Club)
 			newGoods.Club = strings.ReplaceAll(newGoods.Club, "platí pro členy klubu", "🪪 pro členy klubu")
-			newGoods.Club = strings.ReplaceAll(newGoods.Club, "cena s aplikací lidl plus", "📱 aplikace Lidl Plus")
-			newGoods.Club = strings.ReplaceAll(newGoods.Club, "cena s kaufland card xtra", "💳️ Kaufland Card XTRA")
+			newGoods.Club = strings.ReplaceAll(newGoods.Club, "cena s aplikací lidl plus", "📱 Lidl Plus")
+			newGoods.Club = strings.ReplaceAll(newGoods.Club, "cena s kaufland card xtra", "💳️ XTRA Card")
 			newGoods.Club = sanitizeString(newGoods.Club)
 
 			// validity

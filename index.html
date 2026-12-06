@@ -442,7 +442,7 @@ nav.bottom button {letter-spacing: 0;}
     }
     .btn-bottom {font-size: 1.3rem;}
     .price {font-size: 1.1rem;}
-    nav.bottom button {letter-spacing: 0.3rem;}
+    nav.bottom button {letter-spacing: 0.2rem;}
     #about, #settings {width: 90%;margin-top: 1rem;}
     #debugger {width: 90%}
     .cat-badge {display: none;}
@@ -505,7 +505,7 @@ nav.bottom > button:not(:last-child) {
     #000 100%
   );
   background-position: center right;
-  background-size: 3px 100%;
+  background-size: 1px 100%;
   background-repeat: no-repeat;
 }
   
@@ -581,14 +581,14 @@ nav.bottom button {
 <nav class="catbuttons righthanded bottom notap black white-text grid no-space" style="display: grid; grid-template-columns: repeat(5, 1fr); height: auto; z-index: 999999; opacity:0;">
     <button title="NÁPOJE - CUKROVINKY - OSTATNÍ" data-cats=".c-NÁPOJE, .c-CUKROVINKY, .c-OSTATNÍ" class="but5 nowrap btn-bottom black white-text bold s1">🍷🍬📦</button>
     <button title="MASO - UZENINY - TUKY" data-cats=".c-MASO, .c-UZENINY, .c-TUKY" class="but4 nowrap btn-bottom black white-text bold s1">🥩🥓🧈</button>
-    <button title="OBILOVINY - LUŠTĚNINY - KOŘENÍ" data-cats=".c-OBILÍ, .c-LUŠTĚNINY, .c-KOŘENÍ" class="but3 nowrap btn-bottom black white-text bold s1">🌾🫘🌶️</button>
+    <button title="OBILOVINY - LUŠTĚNINY - KOŘENÍ" data-cats=".c-OBILÍ, .c-LUŠTĚNINY, .c-KOŘENÍ" class="but3 nowrap btn-bottom black white-text bold s1">🌾🫛🌶️</button>
     <button title="MLÉKO - SÝRY - VEJCE" data-cats=".c-MLÉKO, .c-SÝRY, .c-VEJCE" class="but2 nowrap btn-bottom black white-text bold s1">🥛🧀🥚</button>
     <button title="ZELENINA - OVOCE - OŘECHY" data-cats=".c-ZELENINA, .c-OVOCE, .c-OŘECHY" class="but1 nowrap btn-bottom black white-text bold s1">🥦🍎🥜</button>
 </nav>
 <nav class="catbuttons lefthanded bottom notap black white-text grid no-space" style="display: none; grid-template-columns: repeat(5, 1fr); height: auto; z-index: 999999; opacity:0;">
     <button title="ZELENINA - OVOCE - OŘECHY" data-cats=".c-ZELENINA, .c-OVOCE, .c-OŘECHY" class="but1 nowrap btn-bottom black white-text bold s1">🥦🍎🥜</button>
     <button title="MLÉKO - SÝRY - VEJCE" data-cats=".c-MLÉKO, .c-SÝRY, .c-VEJCE" class="but2 nowrap btn-bottom black white-text bold s1">🥛🧀🥚</button>
-    <button title="OBILOVINY - LUŠTĚNINY - KOŘENÍ" data-cats=".c-OBILÍ, .c-LUŠTĚNINY, .c-KOŘENÍ" class="but3 nowrap btn-bottom black white-text bold s1">🌾🫘🌶️</button>
+    <button title="OBILOVINY - LUŠTĚNINY - KOŘENÍ" data-cats=".c-OBILÍ, .c-LUŠTĚNINY, .c-KOŘENÍ" class="but3 nowrap btn-bottom black white-text bold s1">🌾🫛🌶️</button>
     <button title="MASO - UZENINY - TUKY" data-cats=".c-MASO, .c-UZENINY, .c-TUKY" class="but4 nowrap btn-bottom black white-text bold s1">🥩🥓🧈</button>
     <button title="NÁPOJE - CUKROVINKY - OSTATNÍ" data-cats=".c-NÁPOJE, .c-CUKROVINKY, .c-OSTATNÍ" class="but5 nowrap btn-bottom black white-text bold s1">🍷🍬📦</button>
 </nav>
@@ -779,10 +779,10 @@ nav.bottom button {
         </div>
         <input id="file" type="file" style="display:none" accept=".json">
 
-        <h3>🏪 Moje obchody <span id="mojeobchody"></span></h3><hr>
+        <h3>🏪 Obchody <span id="mojeobchody"></span></h3><hr>
         <div id="mymarkets" class="center-align padding s m l"></div>
 
-        <h3>📑 Moje kategorie</h3><hr>
+        <h3>📑 Kategorie</h3><hr>
         Pokud není nic vybráno, zobrazí se všechny slevy.
         <div id="mycats" class="center-align padding s m l"></div>
     </div>
@@ -944,7 +944,7 @@ const cacheKey = 'deals_cache';
 const catIconsSet1 = {
     CUKROVINKY: '🍬',
     KOŘENÍ: '🌶️',
-    LUŠTĚNINY: '🫘',
+    LUŠTĚNINY: '🫛',
     MASO: '🥩',
     MLÉKO: '🥛',
     NÁPOJE: '🍺',
