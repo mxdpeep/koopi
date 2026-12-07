@@ -57,6 +57,7 @@
 body {min-width: 320px;font-family: var(--font);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;overscroll-behavior-y: contain;-webkit-text-size-adjust: 100%;}
 a {text-decoration: underline!important;color: black;}
 hr {border: none;height: 4px;width: 50%;background: linear-gradient(to right, black, transparent);margin-bottom: 1rem;margin-top: 1rem;}
+h3 {font-size: 1.8rem;}
 
 /* BUTTONS */
 .button, button {margin: 0 5px!important;}
@@ -99,10 +100,6 @@ button.chip .market-image {
 
 /* AI prompt button */
 .ai-prompt-button {
-    position: fixed;
-    right: 20px;
-    top: 100px;
-    z-index: 9999;
     padding: 12px 18px;
     border: none;
     border-radius: 50px; /* Zakulacený "pill" tvar */
@@ -169,12 +166,14 @@ article h2 {
 .bigger-like {font-size: 1.5rem;font-weight: bold;}
 .hidden {display: none;}
 .hover {cursor: pointer !important;}
+.nohover {cursor: default;}
 .mono {font-family: monospace;}
 .noselect {-webkit-user-select: none;-ms-user-select: none;user-select:none;}
-.notap {cursor: pointer;-webkit-tap-highlight-color: transparent;-moz-tap-highlight-color: transparent;-ms-tap-highlight-color: transparent;}
+.notap {-webkit-tap-highlight-color: transparent;-moz-tap-highlight-color: transparent;-ms-tap-highlight-color: transparent;}
 .nowrap {white-space: nowrap !important;overflow: hidden;text-overflow: ellipsis;}
 .row-reverse {flex-direction: row-reverse;}
 .sbigger {font-size: 1.3rem;font-weight: bold;color:rgb(55, 182, 255);margin-left: 0.5rem;margin-right: 1rem;}
+.sbigger2 {font-size: 1.2rem;font-weight: bold;margin-left: 0.5rem;margin-right: 1rem;}
 .transparent {background-color: transparent !important;}
 
 /* VFX */
@@ -435,18 +434,21 @@ nav.bottom button {letter-spacing: 0;}
 /* MEDIA selectors */
 @media(max-width: 499px) {
     .cat-badge {display: none!important;}
+    .btn-bottom {font-size: 0.8rem;}
 }
+
 @media(min-width: 500px) {
     #deals {
         grid-template-columns: repeat(4, 1fr); /* tablet: 4 sloupců */
     }
-    .btn-bottom {font-size: 1.3rem;}
+    .btn-bottom {font-size: 1.0rem;}
     .price {font-size: 1.1rem;}
     nav.bottom button {letter-spacing: 0.2rem;}
     #about, #settings {width: 90%;margin-top: 1rem;}
     #debugger {width: 90%}
-    .cat-badge {display: none;}
+    .cat-badge {display: none!important;}
 }
+
 @media(min-width: 900px) {
     #deals {
         grid-template-columns: repeat(6, 1fr); /* tablet: 6 sloupců */
@@ -458,8 +460,9 @@ nav.bottom button {letter-spacing: 0;}
     nav.bottom button {letter-spacing: 0.5rem;}
     #about, #settings {width: 80%;margin-top: 1rem;}
     #debugger {width: 80%}
-    .cat-badge {display: flex;}
+    .cat-badge {display: none!important;}
 }
+
 @media(min-width: 1270px) {
     #deals {
         grid-template-columns: repeat(8, 1fr); /* desktop: 8 sloupců */
@@ -471,7 +474,7 @@ nav.bottom button {letter-spacing: 0;}
     nav.bottom button {letter-spacing: 0.7rem;}
     #about, #settings {width: 70%;margin-top: 1rem;}
     #debugger {width: 50%;}
-    .cat-badge {display: flex;}
+    .cat-badge {display: flex!important;}
 }
 @media(min-width: 1800px) {
     #deals {
@@ -483,7 +486,7 @@ nav.bottom button {letter-spacing: 0;}
     nav.bottom button {letter-spacing: 1rem;}
     #about, #settings {width: 50%;margin-top: 1rem;}
     #debugger {width: 30%;}
-    .cat-badge {display: flex;}
+    .cat-badge {display: flex!important;}
 }
 
 .product-card.none {
@@ -495,18 +498,20 @@ article.hidden-force {
 }
 
 /* cool bottom nav separators */
-nav.bottom > button:not(:last-child) {
-  border-right: none !important;
-  background-image: linear-gradient(to bottom, 
-    transparent 10%,
-    #000 10%,
-    #888 85%,
-    #333 10%,
-    #000 100%
-  );
-  background-position: center right;
-  background-size: 1px 100%;
-  background-repeat: no-repeat;
+@media(min-width: 1270px) {
+    nav.bottom > button:not(:last-child) {
+      border-right: none !important;
+      background-image: linear-gradient(to bottom, 
+        transparent 10%,
+        #000 10%,
+        #888 85%,
+        #333 10%,
+        #000 100%
+      );
+      background-position: center right;
+      background-size: 1px 100%;
+      background-repeat: no-repeat;
+    }
 }
   
 nav.bottom button {
@@ -525,7 +530,7 @@ nav.bottom button {
             <span>Instalovat ♥️</span>
         </button>
         <div class="max noselect">
-            <span title="🌀 VŠECHNO ZAMÍCHAT" class="mrsmiley">
+            <span title="🌀 VŠECHNO ZAMÍCHAT" class="hover mrsmiley">
                 <span class="dollarface bigger">🤑</span>&nbsp;&nbsp;<span class="slevicky bold">SLEVIČKY</span>
             </span>
         </div>
@@ -562,7 +567,7 @@ nav.bottom button {
             <span class="topnavtxt downer">Info</span>
         </button>
         <div class="max noselect right-align">
-            <span title="🌀 VŠECHNO ZAMÍCHAT" class="mrsmiley">
+            <span title="🌀 VŠECHNO ZAMÍCHAT" class="hover mrsmiley">
                 <span class="dollarface bigger">🤑</span>&nbsp;&nbsp;<span class="slevicky bold">SLEVIČKY</span>
             </span>
         </div>
@@ -612,22 +617,14 @@ nav.bottom button {
     </div>
     <div id="deals"></div>
     <div id="about" class="hidden">
-        <button class="ai-prompt-button orange black-text bold settings-button"><span class="ai-prompt-head">🤖</span> chatbot prompt <span class="ai-prompt-count"></span></button>
-
-        <div class="snackbar primary" id="chatbot-prompt">
-            <i>check_circle</i>
-            <span>Prompt uložen do clipboardu.</span>
-        </div>
-
         <h3>📈 Statistika</h3><hr>
-
         <div class="mono">
             <div id="stats"></div>
             <div id="speed-bench" class="s m l"></div>
         </div>
+        <br>
         
         <h3>🚚 Aplikace</h3><hr>
-
         <div class="mono">
             <div id="appbuild"></div>
             👾 sestavení <b>{{GIT_REV}}</b>
@@ -636,6 +633,15 @@ nav.bottom button {
             <br>
             📦️ storage &nbsp;&nbsp;<span id="info_localStorage" class="bold"></span>
         </div>
+
+        <div class="center-align">
+            <button class="ai-prompt-button orange black-text bold settings-button"><span class="ai-prompt-head">🤖</span> chatbot prompt <span class="ai-prompt-count"></span></button>
+        </div>
+        <div class="snackbar primary" id="chatbot-prompt">
+            <i>check_circle</i>
+            <span>Prompt uložen do clipboardu.</span>
+        </div>
+        <br>
 
         <div id="webshare" class="webshare center-align"><br><button><i>share</i> <span class="bigger mono">📲</span>&nbsp;&nbsp;sdílej přátelům</button><br><br></div>
 
@@ -655,7 +661,7 @@ nav.bottom button {
 
         <article>
             <label for="usage-check" class="row cursor-pointer">
-                <div class="max hover accordion"><strong>🧠 Návod k použití</strong></div>
+                <div class="max hover accordion"><strong>🧠 Návod</strong></div>
                 <i class="hover">expand_more</i>
             </label>
             <input type="checkbox" id="usage-check">
@@ -1143,9 +1149,11 @@ const initApp = () => {
         updateFavIcons();
         loadAllLikes();
         const end = performance.now();
-        const renderDuration = Math.round(end - start);
 
-        $('#speed-bench').html(`VYKRESLENÍ <b class=sbigger>${renderDuration} ms</b>`);
+        const renderDuration = Math.round(end - start);
+        const renderResolution = `${window.innerWidth}x${window.innerHeight}`;
+        $('#speed-bench').html(`VYKRESLENÍ <b class=sbigger2>${renderDuration} ms</b><br>ROZLIŠENÍ &nbsp;<b class=sbigger2>${renderResolution}px</b>`);
+
         $('#deals').removeClass('hidden');
         window.scrollTo({top:0});
         setTimeout(() => {$('#loading').addClass('fade-away');setDefaults();}, deals.vfxdelay);
@@ -1715,7 +1723,7 @@ $(document).ready(function() {
 
     // SMILEY button
     $('.mrsmiley').on('click', function() {
-        umlog('roulette');
+        if (window.settings_flag) return;
         roulette();
     });
 
@@ -2087,7 +2095,7 @@ window.handleContextEvent = function(e) {
 }
 
 // context menu handler
-window.addEventListener('contextmenu', function(e) {
+if (window.location.protocol === 'https:') window.addEventListener('contextmenu', function(e) {
     e.preventDefault();
     e.stopImmediatePropagation();
     window.handleContextEvent(e);
