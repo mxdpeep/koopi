@@ -258,13 +258,14 @@ article h2 {
 .bigger-like:active, .bigger-cart:active {
     transform: scale(0.9);
 }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) { /* DESKTOP only vfx */
     .bigger-like:hover,
     .bigger-cart:hover {
         filter: grayscale(0%);
         transform: scale(1.2);
     }
 }
+
 /* NAVIGATION quirks */
 nav.vertical {flex-direction: column !important;height: auto !important;align-items: stretch !important;}
 .width-100 {width: 100%;}
