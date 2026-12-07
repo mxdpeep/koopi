@@ -1342,7 +1342,10 @@ const renderCategories = (categories) => {
 function updateFavIcons() {
     $('#deals').off('click', '.myheart').on('click', '.myheart', function(e) {
         e.stopPropagation();
-        $('body').trigger('click');
+        const card = e.target.closest('.product-card');
+        if (card) {
+            $(card).click();
+        }
         const $heart = $(this);
         const $card = $heart.closest('.product-card');
         const numericId = $card.data('id');
