@@ -1325,6 +1325,8 @@ const renderCategories = (categories) => {
 // fn: updateFavIcons() - update the heart icons - click handler
 function updateFavIcons() {
     $('#deals').off('click', '.myheart').on('click', '.myheart', function(e) {
+        e.stopPropagation();
+        this.blur();
         const $heart = $(this);
         const $card = $heart.closest('.product-card');
         const numericId = $card.data('id');
@@ -1345,7 +1347,6 @@ function updateFavIcons() {
             }
         }
 
-        e.stopPropagation();
         updateMyFavCount();
         saveLikes();
     });
