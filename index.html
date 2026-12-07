@@ -193,12 +193,6 @@ article h2 {
   transform: scale(1.2);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .myheart:hover {
-    transform: scale(1.3);
-  }
-}
-
 /* PULSE HEART */
 .pulseheart {
     animation: pulseHeart 0.29s ease-in-out; 
@@ -261,14 +255,16 @@ article h2 {
     transition: transform 0.2s, filter 0.2s;
     font-size: 1.5rem;
 }
-.bigger-like:hover, .bigger-cart:hover {
-    filter: grayscale(0%);
-    transform: scale(1.2);
-}
 .bigger-like:active, .bigger-cart:active {
     transform: scale(0.9);
 }
-
+@media (hover: hover) and (pointer: fine) {
+    .bigger-like:hover,
+    .bigger-cart:hover {
+        filter: grayscale(0%);
+        transform: scale(1.2);
+    }
+}
 /* NAVIGATION quirks */
 nav.vertical {flex-direction: column !important;height: auto !important;align-items: stretch !important;}
 .width-100 {width: 100%;}
@@ -1342,10 +1338,6 @@ const renderCategories = (categories) => {
 function updateFavIcons() {
     $('#deals').off('click', '.myheart').on('click', '.myheart', function(e) {
         e.stopPropagation();
-        const card = e.target.closest('.product-card');
-        if (card) {
-            $(card).click();
-        }
         const $heart = $(this);
         const $card = $heart.closest('.product-card');
         const numericId = $card.data('id');
