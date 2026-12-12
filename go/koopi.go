@@ -34,6 +34,7 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
+// main constants
 const (
 	HTML_CACHE  = "../cache"
 	IMAGE_CACHE = "../images"
@@ -57,7 +58,26 @@ const (
 	REQ_TIMEOUT       = 10 * time.Second
 )
 
-// UA
+// Goods struct
+type Goods struct {
+	Category     string
+	Query        string
+	Name         string
+	Price        string
+	PricePerUnit string
+	Discount     string
+	Note         string
+	Club         string
+	Volume       string
+	Market       string
+	Validity     string
+	Url          string
+	ImageUrl     string
+	Sub          string
+	ScrapedAt    string
+}
+
+// User Agents
 var UserAgents = []string{
 	"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
 	"Mozilla/5.0 (Linux; Android 10; LM-Q720) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36",
@@ -86,7 +106,7 @@ var UserAgents = []string{
 	"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0.1 Mobile/15E148 Safari/604.1",
 }
 
-// colors
+// xterm cli colors
 const (
 	ColorReset  = "\033[0m"
 	ColorBold   = "\033[1m"
@@ -104,7 +124,7 @@ const (
 	ColorWhite  = "\033[37m"
 )
 
-// fix names
+// goods: name fixes
 var nameFixes = []struct {
 	old string
 	new string
@@ -115,7 +135,7 @@ var nameFixes = []struct {
 	{"Krupavé", "Křupavé"},
 }
 
-// fix notes
+// goods: note fixes
 var noteFixes = []struct {
 	old string
 	new string
@@ -142,7 +162,7 @@ var noteFixes = []struct {
 	{"záloha na lahve", "záloha"},
 }
 
-// reject goods
+// goods: rejected by Name + Volume
 var rejectedGoods = []struct {
 	Name   string
 	Volume string
@@ -150,24 +170,10 @@ var rejectedGoods = []struct {
 	{"Panenka", "1 ks"},
 }
 
-// shouldRejectGoods - helper to reject goods by rules
-func shouldRejectGoods(g Goods) bool {
-	for _, rule := range rejectedGoods {
-		if rule.Name != "" && g.Name != rule.Name {
-			continue
-		}
-		if rule.Volume != "" && g.Volume != rule.Volume {
-			continue
-		}
-		return true
-	}
-	return false
-}
-
-// token bucket
+// rate limiter token bucket
 var rateLimiter chan struct{}
 
-// RegExps
+// various RegExs
 var (
 	// předložky a spojky
 	rePreps = regexp.MustCompile(`(?i)(^|[\s])([svzkaiou])\s+`)
@@ -183,7 +189,7 @@ var (
 	regaz = regexp.MustCompile(`[^a-z\s]+`)
 )
 
-// ignore markets
+// markets: ignore strings
 var blockedMarkets = []string{
 	"auto kelly",
 	"barvy a laky",
@@ -204,9 +210,10 @@ var blockedMarkets = []string{
 	"šlak drogerie",
 }
 
-// block goods
+// goods: ignore strings
 var blockedGoods = []string{
 	"alverde",
+	"ananasovník",
 	"bambucké",
 	"barbie",
 	"bazénová",
@@ -365,26 +372,21 @@ var blockedGoods = []string{
 	"šťouchadlo",
 }
 
-// Goods - struct for goods
-type Goods struct {
-	Category     string
-	Query        string
-	Name         string
-	Price        string
-	PricePerUnit string
-	Discount     string
-	Note         string
-	Club         string
-	Volume       string
-	Market       string
-	Validity     string
-	Url          string
-	ImageUrl     string
-	Sub          string
-	ScrapedAt    string
+// shouldRejectGoods - reject goods by rules
+func shouldRejectGoods(g Goods) bool {
+	for _, rule := range rejectedGoods {
+		if rule.Name != "" && g.Name != rule.Name {
+			continue
+		}
+		if rule.Volume != "" && g.Volume != rule.Volume {
+			continue
+		}
+		return true
+	}
+	return false
 }
 
-// getBone - helper function to get string bones
+// getBone - get string bones
 func getBone(s string) string {
 	s = removeDiacritics(strings.ToLower(s))
 	s = regaz.ReplaceAllString(s, "")
@@ -393,14 +395,14 @@ func getBone(s string) string {
 	return strings.Join(words[:limit], " ")
 }
 
-// remove diacritics - helper function to remove diacritics from strings
+// remove diacritics - remove diacritics from strings
 func removeDiacritics(s string) string {
 	t := transform.Chain(norm.NFD, runes.Remove(runes.In(unicode.Mn)), norm.NFC)
 	result, _, _ := transform.String(t, s)
 	return result
 }
 
-// normalizeCzechString - helper function to normalize Czech strings for comparison
+// normalizeCzechString - normalize Czech strings for comparison
 func normalizeCzechString(s string) string {
 	s = strings.ToLower(s)
 	s = removeDiacritics(s)
@@ -409,14 +411,14 @@ func normalizeCzechString(s string) string {
 	return s
 }
 
-// typoFix - helper function to fix spaces to non-breakable spaces
+// typoFix - fix spaces into non-breakable spaces
 func typoFix(s string) string {
 	s = rePreps.ReplaceAllString(s, "$1$2\u202F")
 	s = reUnits.ReplaceAllString(s, "$1\u202F$2")
 	return s
 }
 
-// deduplicateGoods - helper function to deduplicate scraped goods
+// deduplicateGoods - deduplicate scraped goods
 func deduplicateGoods(scrapedGoods []Goods) []Goods {
 	uniqueGoodsMap := make(map[string]Goods)
 	for _, good := range scrapedGoods {
@@ -642,7 +644,7 @@ func extractGoodsFromHtml(doc *goquery.Document, category string, query string, 
 				newGoods.Sub = "plech"
 			}
 
-			// function helper to compare prices
+			// compare prices
 			cleanForCompare := func(s string) string {
 				s = strings.ReplaceAll(s, "\u00A0", "") // remove No-Break Space
 				s = strings.ReplaceAll(s, "\u202F", "") // remove Narrow No-Break Space
@@ -666,7 +668,7 @@ func extractGoodsFromHtml(doc *goquery.Document, category string, query string, 
 	return goods
 }
 
-// saveHtmlToCache - save HTML to the cache
+// saveHtmlToCache - save HTML to cache
 func saveHtmlToCache(cacheName string, content []byte) {
 	if _, err := os.Stat(HTML_CACHE); os.IsNotExist(err) {
 		err = os.MkdirAll(HTML_CACHE, 0755)
@@ -682,7 +684,7 @@ func saveHtmlToCache(cacheName string, content []byte) {
 	}
 }
 
-// loadHtmlFromCache - load HTML from the cache
+// loadHtmlFromCache - load HTML from cache
 func loadHtmlFromCache(cacheName string) (*goquery.Document, error) {
 	filePath := filepath.Join(HTML_CACHE, cacheName)
 	localFileContent, err := os.ReadFile(filePath)
@@ -697,7 +699,7 @@ func loadHtmlFromCache(cacheName string) (*goquery.Document, error) {
 	return doc, nil
 }
 
-// saveImageToCache - save the original image to the cache for processing
+// saveImageToCache - save the original image to cache for processing
 func saveImageToCache(imageUrl string) {
 	if _, err := os.Stat(IMAGE_CACHE); os.IsNotExist(err) {
 		err = os.MkdirAll(IMAGE_CACHE, 0755)
@@ -737,7 +739,7 @@ func saveImageToCache(imageUrl string) {
 	}
 }
 
-// scrapePage - scrape pages (cache/online)
+// scrapePage - scrape page (cache/online)
 func scrapePage(UA string, ctx context.Context, urlToScrape string, cacheName string, category string, query string, allGoods *[]Goods, mutex *sync.Mutex, wg *sync.WaitGroup) {
 	defer wg.Done()
 
@@ -849,7 +851,7 @@ func scrapePage(UA string, ctx context.Context, urlToScrape string, cacheName st
 	}
 }
 
-// appendToCsv - append data to the CSV file
+// appendToCsv - append data to CSV file
 func appendToCsv(goods []Goods, filename string, mutex *sync.Mutex) {
 	mutex.Lock()
 	defer mutex.Unlock()
@@ -895,7 +897,7 @@ func appendToCsv(goods []Goods, filename string, mutex *sync.Mutex) {
 	}
 }
 
-// appendToJson - save data to the JSON file
+// appendToJson - append data to JSON file
 func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.Mutex) {
 	mutex.Lock()
 	defer mutex.Unlock()
@@ -1119,7 +1121,6 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 	}
 }
 
-// MAIN
 func main() {
 	if !checkLock() {
 		os.Exit(1)
