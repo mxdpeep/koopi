@@ -54,7 +54,7 @@
 /* SCROLLBAR */
 * {scrollbar-width: 64px;scrollbar-color: #ff0000 #000;}
 
-body {min-width: 320px;font-family: var(--font);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;overscroll-behavior-y: contain;-webkit-text-size-adjust: 100%;}
+body {min-width: 320px!important;font-family: var(--font);-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;overscroll-behavior-y: contain;-webkit-text-size-adjust: 100%;}
 a {text-decoration: underline!important;color: black;}
 hr {border: none;height: 4px;width: 50%;background: linear-gradient(to right, black, transparent);margin-bottom: 1rem;margin-top: 1rem;}
 h3 {font-size: 1.8rem;}
@@ -268,6 +268,7 @@ article h2 {
 
 /* NAVIGATION quirks */
 nav.vertical {flex-direction: column !important;height: auto !important;align-items: stretch !important;}
+nav {padding: 0 15px;margin: 0!important;}
 .width-100 {width: 100%;}
 .grayscaled {filter: grayscale(100%);opacity: 0.5;}
 .basic {position: relative;top: 10px;}
@@ -445,7 +446,14 @@ nav.bottom button {letter-spacing: 0;}
 .ppunit {font-size: 0.8rem;color: #000;opacity: 0.6;font-weight: 500;}
 
 /* MEDIA selectors */
-@media(max-width: 499px) {
+@media(max-width: 360px) {
+    nav.bottom {padding: 0 20px !important;margin: 0!important;}
+    .cat-badge {display: none!important;}
+    .btn-bottom {font-size: 0.8rem;}
+    .btn-secrow {font-size: 1rem;}
+}
+
+@media(min-width: 361px) {
     .cat-badge {display: none!important;}
     .btn-bottom {font-size: 0.9rem;}
 }
