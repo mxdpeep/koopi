@@ -735,11 +735,10 @@ nav.bottom button {
                         <br>◾️ DATA: zkrácení JSON properties
                     </li>
                     <li><b>2026-11-25</b>
-                        <br>◾️ UI: opravy
+                        <br>◾️ UI: opravy a vylepšení
                         <br>◾️ DATA: local storage cache
                     </li>
                     <li><b>2026-11-24</b>
-                        <br>◾️ UI: optimalizace
                         <br>◾️ DATA: opravy výpisů a třídění
                     </li>
                     <li><b>2026-11-21</b>
@@ -747,13 +746,13 @@ nav.bottom button {
                         <br>◾️ DATA: rozšíření blokování
                     </li>
                     <li><b>2026-11-04</b>
-                        <br>◾️ UI: dvojklik/RMB/kontext = externí okno vyhledávání
+                        <br>◾️ UI: dvojklik/RMB/kontext vyvolá externí okno vyhledávání
                     </li>
                     <li><b>2026-05-13</b>
-                        <br>◾️ DATA: blokování vybraných obchodů
+                        <br>◾️ DATA: blokování obchodů
                     </li>
                     <li><b>2026-04-09</b>
-                        <br>◾️ DATA: spojení obchodů Albert a Albert supermarket
+                        <br>◾️ DATA: spojení Albert a Albert supermarket
                     </li>
                     <li><b>2026-04-01</b>
                         <br>◾️ DATA: rozšíření sortimentu
@@ -766,20 +765,18 @@ nav.bottom button {
                         <br>◾️ UI: ♥️ lajky (fungují napříč obchody a stejnými produkty)
                     </li>
                     <li><b>2026-01-13</b>
-                        <br>◾️ UI: přepsán renderer s pomocí Gemini
-                        <br>◾️ UI: různá barevnost platnosti slevy
-                        <br>◾️ UI: superkategorie - badges, emojis jen pro aktivní kategorie
-                        <br>◾️ UI: load/save 
+                        <br>◾️ UI: různá barevnost platnosti slev
+                        <br>◾️ UI: load/save nastavení
                     </li>
                     <li><b>2026-01-12</b>
                         <br>◾️ DATA: klíčová slova + preprocessing vyhledávání
                     </li>
                     <li><b>2026-01-11</b>
-                        <br>◾️ UI: 🖤 badges - počty slev u různých obchodníků
+                        <br>◾️ UI: 🖤 badges a počty slev u různých obchodníků
                         <br>◾️ DATA: deterministické třídění
                     </li>
                     <li><b>2026-01-08</b>
-                        <br>◾️ UI: nejhrubší návrh
+                        <br>◾️ UI: hrubý návrh řešení
                     </li>
                     <li><b>2025-10-19</b>
                         <br>◾️ DATA: základní scraper
@@ -1178,7 +1175,7 @@ const initApp = () => {
 
         const renderDuration = Math.round(end - start);
         const renderResolution = `${window.innerWidth}x${window.innerHeight}`;
-        $('#speed-bench').html(`VYKRESLENÍ <b class=sbigger2>${renderDuration} ms</b><br>ROZLIŠENÍ &nbsp;<b class=sbigger2>${renderResolution}px</b>`);
+        $('#speed-bench').html(`VYKRESLENÍ <b class=sbigger2>${renderDuration} ms</b><br>ROZLIŠENÍ &nbsp;<b class=sbigger2>${renderResolution}&nbsp;px</b>`);
 
         $('#deals').removeClass('hidden');
         window.scrollTo({top:0});

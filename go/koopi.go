@@ -965,8 +965,8 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 		validity := item.Validity
 		todayDateStr := now.Format("20060102")
 		yesterdayDateStr := now.AddDate(0, 0, -1).Format("20060102")
-		todayValidity := now.Format("končí dnes 2. 1.")
-		tomorrowValidity := now.AddDate(0, 0, 1).Format("končí zítra 2. 1.")
+		todayValidity := now.Format("končí 2. 1.")
+		tomorrowValidity := now.AddDate(0, 0, 1).Format("končí 2. 1.")
 
 		// transformations
 		valcol := "green"
@@ -1007,7 +1007,7 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 				endDate = endDate.AddDate(1, 0, 0)
 			}
 			if now.After(endDate) {
-				continue // skip - invalid
+				continue
 			}
 		}
 
