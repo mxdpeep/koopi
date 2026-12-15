@@ -965,31 +965,31 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 		validity := item.Validity
 		todayDateStr := now.Format("20060102")
 		yesterdayDateStr := now.AddDate(0, 0, -1).Format("20060102")
-		todayValidity := now.Format("končí 2. 1.")
-		tomorrowValidity := now.AddDate(0, 0, 1).Format("končí 2. 1.")
+		todayValidity := now.Format("končí DNES 2. 1.")
+		tomorrowValidity := now.AddDate(0, 0, 1).Format("končí ZÍTRA 2. 1.")
 
 		// transformations
 		valcol := "green"
 		if scraped == todayDateStr {
-			if strings.Contains(validity, "dnes končí") {
+			if strings.Contains(validity, "dnes končí") || strings.Contains(validity, "končí dnes") {
 				validity = todayValidity
 				valcol = "red"
 			}
-			if strings.Contains(validity, "zítra končí") {
+			if strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra") {
 				validity = tomorrowValidity
 				valcol = "orange"
 			}
 		}
 		if scraped == yesterdayDateStr {
-			if strings.Contains(validity, "dnes končí") {
+			if strings.Contains(validity, "dnes končí") || strings.Contains(validity, "končí dnes") {
 				continue
 			}
-			if strings.Contains(validity, "zítra končí") {
+			if strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra") {
 				validity = todayValidity
 				valcol = "red"
 			}
 		}
-		if strings.Contains(validity, "zítra končí") {
+		if strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra") {
 			validity = tomorrowValidity
 			valcol = "orange"
 		}
