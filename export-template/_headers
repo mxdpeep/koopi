@@ -1,6 +1,6 @@
 /*
   Access-Control-Allow-Origin: *
-  Access-Control-Max-Age: 86400
+  Access-Control-Max-Age: 3600
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -8,7 +8,7 @@
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://slevicky.hmcgames.com https://slevicky.pages.dev https://umami.gscloud.cz https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self' https://umami.gscloud.cz https://cloudflareinsights.com https://static.cloudflareinsights.com https://fonts.gstatic.com https://cdn.jsdelivr.net; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
  
 /
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 
 /images/*
   Cache-Control: public, max-age=25920000, immutable
@@ -17,4 +17,4 @@
   Cache-Control: public, max-age=25920000, immutable
 
 /jquery.min.js
-  Cache-Control: public, max-age=31104000, immutable
+  Cache-Control: public, max-age=25920000, immutable
