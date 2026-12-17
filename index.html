@@ -569,7 +569,7 @@ nav.bottom button {
     </div>
     <div class="extras row width-100 center-align" style="display: grid; grid-template-columns: repeat(4, 1fr); height: auto;">
         <button disabled title="vyhledávání" class="nowrap btn-secrow white-text bold s1 transparent">🔍</button>
-        <button title="třídění" class="btn-az nowrap btn-secrow white-text bold s1 transparent">🔻</button>
+        <button title="třídění" class="btn-az nowrap btn-secrow white-text bold s1 transparent">AZ</button>
         <button title="oblíbené" class="grayscaled filter-favs nowrap btn-secrow white-text bold s1 transparent">🤍</button>
         <button disabled title="košík" class="nowrap btn-secrow white-text bold s1 transparent">🛒</button>
     </div> 
@@ -599,7 +599,7 @@ nav.bottom button {
     <div class="extras row width-100 center-align" style="display: grid; grid-template-columns: repeat(4, 1fr); height: auto;">
         <button disabled title="košík" class="nowrap btn-secrow white-text bold s1 transparent">🛒</button>
         <button title="oblíbené" class="grayscaled filter-favs nowrap btn-secrow white-text bold s1 transparent">🤍</button>
-        <button title="třídění" class="btn-az nowrap btn-secrow white-text bold s1 transparent">🔻</button>
+        <button title="třídění" class="btn-az nowrap btn-secrow white-text bold s1 transparent">AZ</button>
         <button disabled title="vyhledávání" class="nowrap btn-secrow white-text bold s1 transparent">🔍</button>
     </div> 
 </nav>
@@ -758,7 +758,7 @@ nav.bottom button {
                         <br>◾️ DATA: rozšíření sortimentu
                     </li>
                     <li><b>2026-01-18</b>
-                        <br>◾️ UI: 🔻🔺 třídění
+                        <br>◾️ UI: AZ/ZA třídění
                         <br>◾️ UI: detekce nepodporovaných browserů
                     </li>
                     <li><b>2026-01-14</b>
@@ -1674,7 +1674,7 @@ $(document).ready(function() {
     $(".btn-az").on("click", function() {
         if (window.refresh_flag) refresh();
         isReversed = !isReversed;
-        $(this).text(isReversed ? "🔺" : "🔻");
+        $(this).text(isReversed ? "ZA" : "AZ");
         $(this).addClass("pulsebutt");
         setTimeout(() => {$(this).removeClass("pulsebutt");}, 300);
 
