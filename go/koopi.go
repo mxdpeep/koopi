@@ -339,6 +339,7 @@ var blockedGoods = []string{
 	"svíčky",
 	"sůl koupelová",
 	"sůl posypová",
+	"škrob tekutý",
 	"tablety",
 	"tescoma",
 	"textilní panenka",

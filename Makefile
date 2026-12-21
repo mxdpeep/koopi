@@ -65,10 +65,10 @@ cf:
 
 normalize: db img cf
 	@-git add -A
-	@-git commit -am 'automatic update'
+	@-git commit -m 'automatic update: $$(date)' || true
 	@-git push origin master
 
 everything: clear db img cf backup
 	@-git add -A
-	@-git commit -am 'automatic update'
+	@-git commit -m 'automatic update: $$(date)' || true
 	@-git push origin master
