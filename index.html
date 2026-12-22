@@ -385,6 +385,9 @@ nav.bottom button {letter-spacing: 0;}
     border-radius: 0 !important;
     padding-top: 10px;
 }
+.product-fontsize {font-size:1rem;}
+.product-fontsize1 {font-size:0.82rem;}
+.product-fontsize2 {font-size:0.75rem;}
 .product-club {
     margin-top: 10px;
     margin-bottom: 10px;
@@ -1256,7 +1259,7 @@ const renderDeals = (deals) => {
                     <img src="/images/${deal.image}" class="product-image" loading="lazy">
                 </div>
             </div>
-            <div class="product-name bold">${deal.name}</div>
+            <div class="product-name bold product-fontsize${deal.f}">${deal.name}</div>
             <div class="product-note">${deal.note}</div>
             <div class="product-club indigo5 white-text center-align">${deal.club}</div>
             <div class="product-price">

@@ -1050,6 +1050,7 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 			cleanedItem["oc"] = fmt.Sprintf("%d", offerCount)
 		}
 
+		cleanedItem["f"] = ""
 		nameLen := utf8.RuneCountInString(cleanedItem["name"].(string))
 		switch {
 		case nameLen > 45:
