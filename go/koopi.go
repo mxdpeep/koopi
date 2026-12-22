@@ -969,32 +969,31 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 		todayValidity := now.Format("končí DNES 2. 1.")
 		tomorrowValidity := now.AddDate(0, 0, 1).Format("končí ZÍTRA 2. 1.")
 
-		// transformations
+		// validity transformations
 		valcol := "green"
-		if scraped == todayDateStr {
-			if strings.Contains(validity, "dnes končí") || strings.Contains(validity, "končí dnes") {
-				validity = todayValidity
-				valcol = "red"
-			}
-			if strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra") {
-				validity = tomorrowValidity
-				valcol = "orange"
-			}
-		}
-		if scraped == yesterdayDateStr {
-			if strings.Contains(validity, "dnes končí") || strings.Contains(validity, "končí dnes") {
-				continue
-			}
-			if strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra") {
-				validity = todayValidity
-				valcol = "red"
-			}
-		}
-		if strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra") {
-			validity = tomorrowValidity
-			valcol = "orange"
-		}
+		isEndsToday := strings.Contains(validity, "dnes končí") || strings.Contains(validity, "končí dnes")
+		isEndsTomorrow := strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra")
 
+		if isEndsToday || isEndsTomorrow {
+			switch {
+			case scraped == todayDateStr:
+				if isEndsToday {
+					validity = todayValidity
+					valcol = "red"
+				} else {
+					validity = tomorrowValidity
+					valcol = "orange"
+				}
+			case scraped == yesterdayDateStr:
+				if isEndsToday {
+					continue // včera končilo dnes -> vyřadit
+				}
+				validity = todayValidity
+				valcol = "red"
+			case scraped < yesterdayDateStr:
+				continue // předevčírem a starší: jak "dnes končí", tak "zítra končí" už skončilo -> vyřadit
+			}
+		}
 		// validity date in the past
 		matchPast := rePastDate.FindStringSubmatch(item.Validity)
 		if len(matchPast) >= 3 {
