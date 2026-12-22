@@ -25,6 +25,7 @@ import (
 	"syscall"
 	"time"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/PuerkitoBio/goquery"
 	"golang.org/x/text/collate"
@@ -994,6 +995,7 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 				continue // předevčírem a starší: jak "dnes končí", tak "zítra končí" už skončilo -> vyřadit
 			}
 		}
+
 		// validity date in the past
 		matchPast := rePastDate.FindStringSubmatch(item.Validity)
 		if len(matchPast) >= 3 {
@@ -1047,6 +1049,15 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 		} else {
 			cleanedItem["oc"] = fmt.Sprintf("%d", offerCount)
 		}
+
+		nameLen := utf8.RuneCountInString(cleanedItem["name"].(string))
+		switch {
+		case nameLen > 45:
+			cleanedItem["f"] = 2
+		case nameLen > 25:
+			cleanedItem["f"] = 1
+		}
+
 		cleanedGoods = append(cleanedGoods, cleanedItem)
 	}
 
