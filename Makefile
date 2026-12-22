@@ -63,12 +63,12 @@ cf:
 	@cd export && git commit -m 'automatic update: $$(date)' || true
 	@cd export && git push origin master
 
-normalize: db img cf
+normalize: build db img cf
 	@-git add -A
 	@-git commit -m 'automatic update: $$(date)' || true
 	@-git push origin master
 
-everything: clear db img cf backup
+everything: clear build db img cf backup
 	@-git add -A
 	@-git commit -m 'automatic update: $$(date)' || true
 	@-git push origin master
