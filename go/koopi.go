@@ -971,8 +971,8 @@ func appendToJson(goods []Goods, filename string, markets []string, mutex *sync.
 
 		// validity transformations
 		valcol := "green"
-		isEndsToday := strings.Contains(validity, "dnes končí") || strings.Contains(validity, "končí dnes")
-		isEndsTomorrow := strings.Contains(validity, "zítra končí") || strings.Contains(validity, "končí zítra")
+		isEndsToday := strings.Contains(validity, "dnes končí")
+		isEndsTomorrow := strings.Contains(validity, "zítra končí")
 
 		if isEndsToday || isEndsTomorrow {
 			switch {
