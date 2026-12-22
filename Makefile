@@ -13,7 +13,7 @@ all:
 clear:
 	@find ./cache/ -type f -mmin +2880 -delete 2>/dev/null || true
 	@find ./cache/ -type f -mmin +1080 -print0 2>/dev/null \
-		| shuf -z -n 500 \
+		| shuf -z -n 350 \
 		| xargs -0 -r rm -f
 
 build:
