@@ -979,7 +979,6 @@ const version = '{{GIT_REV}}';
 const git_build_date = '{{DATE_REV}}';
 const git_revisions = '{{COUNT_REV}}';
 const dataFile = './data.json'; 
-const cacheKey = 'deals_cache';
 const catIconsSet1 = {
     CUKROVINKY: '🍬',
     KOŘENÍ: '🌶️',
@@ -1102,7 +1101,7 @@ const progressBar = () => {
 
 
 
-// init app
+// INIT APP
 const initApp = () => {
     console.time('JSON-Fetch');
 
@@ -1125,15 +1124,6 @@ const initApp = () => {
             return;
         }
 
-        // TEST NA STARÝ FORMÁT DAT V CACHE
-        if ('description' in goods[0] && !sessionStorage.getItem('cache_migrated')) {
-            sessionStorage.setItem('cache_migrated', '1');
-            localStorage.removeItem(cacheKey);
-            refresh();
-            return;
-        }
-
-        // data processing
         deals.goods = goods;
         deals.goods_orig = goods;
         deals.goods_rev = [...goods].reverse();
@@ -1148,7 +1138,7 @@ const initApp = () => {
             deals.hashidmap[hash] = parseInt(id);
         });
 
-        // keywords to block
+        // blocked keywords
         const blockedWords = [
             "albert",
             "bez",
@@ -1189,17 +1179,16 @@ const initApp = () => {
         setTimeout(() => {$('#loading').addClass('fade-away');setDefaults();}, deals.vfxdelay);
     }
 
-    const cachedRaw = localStorage.getItem(cacheKey);
+    const cachedRaw = localStorage.getItem('deals_cache');
     if (cachedRaw) {
         try {
-            $('#info_localStorage').text((new Blob([localStorage[cacheKey]]).size / 1024).toFixed(1) + ' KB');
+            $('#info_localStorage').text((new Blob([localStorage['deals_cache']]).size / 1024).toFixed(1) + ' KB');
             console.log('Processing cached data.');
-            umlog('data_from_cache');
             processData(JSON.parse(cachedRaw));
             return;
         } catch (e) {
             console.error('Cache is invalid:', e);
-            localStorage.removeItem(cacheKey);
+            localStorage.removeItem('deals_cache');
         }
     }
 
@@ -1213,13 +1202,12 @@ const initApp = () => {
         })
         .then(data => {
             try {
-                localStorage.setItem(cacheKey, JSON.stringify(data));
-                $('#info_localStorage').text((new Blob([localStorage[cacheKey]]).size / 1024).toFixed(1) + ' KB');
+                localStorage.setItem('deals_cache', JSON.stringify(data));
+                $('#info_localStorage').text((new Blob([localStorage['deals_cache']]).size / 1024).toFixed(1) + ' KB');
             } catch (e) {
                 console.error('Nepodařilo se uložit data do localStorage:', e);
             }
             console.log('Processing online data.');
-            umlog('data_from_online');
             processData(data);
         })
         .catch(error => {
@@ -1843,13 +1831,13 @@ $(document).ready(function() {
 
     // fn: deleteCache() - DELETE CACHE
     function deleteCache() {
-        localStorage.removeItem(cacheKey);
+        localStorage.removeItem('deals_cache');
         setTimeout(() => {refresh();}, 10);
     }
 
     // fn: deleteProfile() - DELETE PROFILE
     function deleteProfile() {
-        localStorage.removeItem(cacheKey);
+        localStorage.removeItem('deals_cache');
         localStorage.removeItem('myCats');
         localStorage.removeItem('myMarkets');
         localStorage.removeItem('myLikes');
@@ -1924,7 +1912,7 @@ $(document).ready(function() {
     // fn: setRefreshBtn() - set refresh button animated indicator
     window.setRefreshBtn = setRefreshBtn;
     function setRefreshBtn() {
-        localStorage.removeItem(cacheKey);
+        localStorage.removeItem('deals_cache');
         $('.refresh-btn').removeClass('icon-wave icon-spin').addClass('orange-text icon-wave bold');
         setTimeout(() => {
             $('.refresh-btn').addClass('orange-text icon-spin bold');
