@@ -974,11 +974,16 @@ if (nolocalstorage) {
 $('#info_localStorage').text(!nolocalstorage ? 'OK' : "BLOKOVÁNO");
 
 // MAIN CONSTANTS
-const dept = '{{DEPT}}';
-const version = '{{GIT_REV}}';
+const CACHE_KEY = 'deals_cache';
+const CACHE_META_KEY = 'deals_cache_meta';
+const DATA_FILE = './data.json'; 
+const DEPARTMENT = '{{DEPT}}';
+const MAX_CACHE_AGE = 12 * 60 * 60 * 1000; // 12 h
+const VERSION = '{{GIT_REV}}';
+
 const git_build_date = '{{DATE_REV}}';
 const git_revisions = '{{COUNT_REV}}';
-const dataFile = './data.json'; 
+
 const catIconsSet1 = {
     CUKROVINKY: '🍬',
     KOŘENÍ: '🌶️',
@@ -996,15 +1001,32 @@ const catIconsSet1 = {
     VEJCE: '🥚',
     ZELENINA: '🥦',
 };
+const catIconsSet2 = {
+    DĚTI: '🍼',
+    HOLENÍ: '🪒',
+    HYGIENA: '🩸',
+    KOSMETIKA: '💄',
+    KOUPEL: '🚿',
+    NÁDOBÍ: '🍽️',
+    OSTATNÍ: '📦',
+    PRANÍ: '🫧',
+    SLUNCE: '🌞',
+    VITAMÍNY: '💊',
+    VLASY: '💇',
+    VŮNĚ: '🌹',
+    ZVÍŘATA: '🐶',
+    ÚKLID: '🧹',
+    ÚSTA: '🦷',
+};
 const catIcons = catIconsSet1;
 const categories = Object.keys(catIcons);
 
 // fn: checkUpdate() - version checker
 function checkUpdate() {
-    if (version === '{{' + 'GIT_REV' + '}}') return;
+    if (VERSION === '{{' + 'GIT_REV' + '}}') return;
     const updateTimer = setInterval(() => {
         $.getJSON('/meta.json?' + new Date().getTime(), function(data) {
-            if (data && data.version && data.version !== version) {
+            if (data && data.version && data.version !== VERSION) {
                 clearInterval(updateTimer);
                 setRefreshBtn();
             }
@@ -1036,6 +1058,33 @@ window.setExtrasVisible = (visible) => {
         extras_flag = false;
     }
 };
+
+// fn: deleteCache() - DELETE CACHE keys
+function deleteCache() {
+    localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem(CACHE_META_KEY);
+}
+window.deleteCache = deleteCache;
+
+// fn: deleteProfile() - DELETE PROFILE
+function deleteProfile() {
+    localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem('myCats');
+    localStorage.removeItem('myMarkets');
+    localStorage.removeItem('myLikes');
+}
+window.deleteProfile = deleteProfile;
+
+// fn: refresh() - refresh the page using a buster
+function refresh() {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({type: 'SKIP_WAITING'});
+    }
+    const buster = Math.random().toString(36).substring(2, 6);
+    window.stop();
+    window.location.replace('/?' + buster);
+}
+window.refresh = refresh;
 
 const progressBar = () => {
     var bar = "_" + Date.now();
@@ -1119,8 +1168,8 @@ const initApp = () => {
         }
         if (goods.length === 0) {
             $('#loading-info').text('Žádné slevy k zobrazení!');
-            umlog('error_bad_data_structure');
             console.error('Struktura dat neodpovídá:', data);
+            umlog('error_bad_data_structure');
             return;
         }
 
@@ -1179,20 +1228,27 @@ const initApp = () => {
         setTimeout(() => {$('#loading').addClass('fade-away');setDefaults();}, deals.vfxdelay);
     }
 
-    const cachedRaw = localStorage.getItem('deals_cache');
+    if (localStorage.getItem(CACHE_META_KEY) != null) {
+        const cachedMeta = JSON.parse(localStorage.getItem(CACHE_META_KEY));
+        const isExpired = (Date.now() - cachedMeta.ts) > MAX_CACHE_AGE;
+        const isOutdatedVersion = cachedMeta.version !== VERSION;
+        if (isExpired || isOutdatedVersion) window.deleteCache();
+    }
+
+    const cachedRaw = localStorage.getItem(CACHE_KEY);
     if (cachedRaw) {
         try {
-            $('#info_localStorage').text((new Blob([localStorage['deals_cache']]).size / 1024).toFixed(1) + ' KB');
+            $('#info_localStorage').text((new Blob([localStorage[CACHE_KEY]]).size / 1024).toFixed(1) + ' KB');
             console.log('Processing cached data.');
             processData(JSON.parse(cachedRaw));
             return;
         } catch (e) {
             console.error('Cache is invalid:', e);
-            localStorage.removeItem('deals_cache');
+            localStorage.removeItem(CACHE_KEY);
         }
     }
 
-    fetch(dataFile)
+    fetch(DATA_FILE)
         .then(response => {
             if (!response.ok) {
                 $('#loading-info').text('Datový soubor nebyl nalezen!');
@@ -1202,8 +1258,12 @@ const initApp = () => {
         })
         .then(data => {
             try {
-                localStorage.setItem('deals_cache', JSON.stringify(data));
-                $('#info_localStorage').text((new Blob([localStorage['deals_cache']]).size / 1024).toFixed(1) + ' KB');
+                localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+                localStorage.setItem(CACHE_META_KEY, JSON.stringify({
+                    ts: Date.now(),
+                    version: VERSION
+                }));
+                $('#info_localStorage').text((new Blob([localStorage[CACHE_KEY]]).size / 1024).toFixed(1) + ' KB');
             } catch (e) {
                 console.error('Nepodařilo se uložit data do localStorage:', e);
             }
@@ -1584,11 +1644,13 @@ $(document).ready(function() {
     // DELETE CACHE button click
     $('.delete-cache-button').on('click', function(e) {
         deleteCache();
+        refresh();
     });
 
     // DELETE PROFILE button click
     $('.delete-profile-button').on('click', function(e) {
         deleteProfile();
+        refresh();
     });
 
     // SAVE button click
@@ -1829,26 +1891,11 @@ $(document).ready(function() {
         }
     }
 
-    // fn: deleteCache() - DELETE CACHE
-    function deleteCache() {
-        localStorage.removeItem('deals_cache');
-        setTimeout(() => {refresh();}, 10);
-    }
-
-    // fn: deleteProfile() - DELETE PROFILE
-    function deleteProfile() {
-        localStorage.removeItem('deals_cache');
-        localStorage.removeItem('myCats');
-        localStorage.removeItem('myMarkets');
-        localStorage.removeItem('myLikes');
-        setTimeout(() => {refresh();}, 10);
-    }
-
     // fn: exportSettings() - EXPORT SETTINGS
     function exportSettings() {
         const translateToHash = (id) => deals.idhashmap[id] || id;
         const data = {
-            version: version,
+            version: VERSION,
             handedness: localStorage.getItem('handedness'),
             uuid: localStorage.getItem('uuid'),
             myCats: (deals.myCats || []).map(translateToHash),
@@ -1912,22 +1959,11 @@ $(document).ready(function() {
     // fn: setRefreshBtn() - set refresh button animated indicator
     window.setRefreshBtn = setRefreshBtn;
     function setRefreshBtn() {
-        localStorage.removeItem('deals_cache');
+        localStorage.removeItem(CACHE_KEY);
         $('.refresh-btn').removeClass('icon-wave icon-spin').addClass('orange-text icon-wave bold');
         setTimeout(() => {
             $('.refresh-btn').addClass('orange-text icon-spin bold');
         }, 300);
-    }
-
-    // fn: refresh() - refresh the page using a buster
-    function refresh() {
-        $('.refresh-btn').html('<i>schedule</i>').addClass('red-text bold');
-        if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-            navigator.serviceWorker.controller.postMessage({type: 'SKIP_WAITING'});
-        }
-        const buster = Math.random().toString(36).substring(2, 6);
-        window.stop();
-        window.location.replace('/?' + buster);
     }
 
     // close DEBUGGER
